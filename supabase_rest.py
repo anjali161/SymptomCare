@@ -7,11 +7,17 @@ SUPABASE_URL = st.secrets["SUPABASE_URL"].rstrip("/")
 SUPABASE_KEY = st.secrets["SUPABASE_KEY"]
 
 
-def signup(email, password):
+def signup(email, password, full_name):
     return requests.post(
         f"{SUPABASE_URL}/auth/v1/signup",
         headers={"apikey": SUPABASE_KEY},
-        json={"email": email, "password": password},
+        json={
+            "email": email,
+            "password": password,
+            "data": {
+                "full_name": full_name
+            }
+        },
         timeout=20
     )
 
