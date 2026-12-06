@@ -257,7 +257,13 @@ if not st.session_state.access_token:
 
     with st.form("authentication_form"):
 
+        full_name = ""
+
+        if auth_mode == "Create Account":
+            full_name = st.text_input("Full Name")
+
         email = st.text_input("Email address")
+
         password = st.text_input(
             "Password",
             type="password"
@@ -270,16 +276,22 @@ if not st.session_state.access_token:
 
     if submitted:
 
-        if not email.strip() or not password:
+        if auth_mode == "Create Account" and not full_name.strip():
+            st.warning("Please enter your full name.")
+
+        elif not email.strip() or not password:
             st.warning("Please enter both email and password.")
+    elif len(password) < 6:
+        st.warning("Password must contain at least 6 characters.")
 
-        elif len(password) < 6:
-            st.warning("Password must contain at least 6 characters.")
-
-        else:
-            try:
+    else:
+        try:
                 if auth_mode == "Create Account":
-                    response = signup(email.strip(), password)
+                    response = signup(
+                      email.strip(),
+                      password,
+                      full_name.strip()
+)
                 else:
                     response = login(email.strip(), password)
 
@@ -312,7 +324,7 @@ if not st.session_state.access_token:
                         or "Authentication failed."
                     )
 
-            except requests.exceptions.RequestException:
+        except requests.exceptions.RequestException:
                 st.error("Could not connect to Supabase. Try again.")
 
     st.stop()
