@@ -1,0 +1,11 @@
+.streamlit/secrets.toml
+.env
+.env.*
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.vscode/
+.DS_Store
+app_backup*.py
+test_*.py
